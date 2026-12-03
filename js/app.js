@@ -134,7 +134,11 @@
     e.preventDefault();
     if (!$('#resetStep1').classList.contains('hidden')) {
       // Шаг 1 — запрос кода
-      pendingResetEmail = $('#resetEmail').value;
+      // Кнопка имеет formnovalidate, поэтому поле email проверяем сами
+      const email = $('#resetEmail').value.trim();
+      if (!email) return showAuthMessage('Укажите email', true);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showAuthMessage('Проверьте формат email', true);
+      pendingResetEmail = email;
       try {
         const code = Store.createResetCode(pendingResetEmail);
         $('#resetCodeShown').textContent = code;
