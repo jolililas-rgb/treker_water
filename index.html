@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Учёт выпитой воды</title>
+  <!-- v=2.1 — кеш-бастинг по версии (брендбук v2.0, доп. № 1–2) -->
+  <link rel="stylesheet" href="css/styles.css?v=2.1">
+</head>
+<body>
+
+  <!-- ================= ЭКРАН АВТОРИЗАЦИИ ================= -->
+  <div id="authView" class="auth-wrap hidden">
+    <div class="auth-card">
+      <img src="info/logo.jpeg" alt="Voda — капля" class="auth-logo-img">
+      <h1 class="auth-title">Voda</h1>
+      <p class="auth-subtitle">Просто пей.</p>
+
+      <!-- Вход -->
+      <form id="loginForm" class="auth-form">
+        <label class="field">
+          <span>Email</span>
+          <input type="email" id="loginEmail" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <label class="field">
+          <span>Пароль</span>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" autocomplete="current-password" placeholder="••••••••" required>
+            <button type="button" class="pwd-toggle" data-target="loginPassword" aria-label="Показать пароль">
+              <svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M12 5c6.4 0 10 7 10 7a17.9 17.9 0 0 1-3.2 4.2"/><path d="M6.6 6.6A17.5 17.5 0 0 0 2 12s3.6 7 10 7c1.5 0 2.9-.3 4.1-.9"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Войти</button>
+        <div class="auth-links">
+          <button type="button" class="auth-link" data-auth-tab="register">Регистрация</button>
+          <span>·</span>
+          <button type="button" class="auth-link" data-auth-tab="reset">Восстановление пароля</button>
+        </div>
+      </form>
+
+      <!-- Регистрация -->
+      <form id="registerForm" class="auth-form hidden">
+        <label class="field">
+          <span>Email</span>
+          <input type="email" id="regEmail" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <label class="field">
+          <span>Пароль (от 6 символов)</span>
+          <div class="password-wrap">
+            <input type="password" id="regPassword" autocomplete="new-password" placeholder="••••••••" required>
+            <button type="button" class="pwd-toggle" data-target="regPassword" aria-label="Показать пароль">
+              <svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M12 5c6.4 0 10 7 10 7a17.9 17.9 0 0 1-3.2 4.2"/><path d="M6.6 6.6A17.5 17.5 0 0 0 2 12s3.6 7 10 7c1.5 0 2.9-.3 4.1-.9"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </label>
+        <label class="field">
+          <span>Повторите пароль</span>
+          <div class="password-wrap">
+            <input type="password" id="regPassword2" autocomplete="new-password" placeholder="••••••••" required>
+            <button type="button" class="pwd-toggle" data-target="regPassword2" aria-label="Показать пароль">
+              <svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M12 5c6.4 0 10 7 10 7a17.9 17.9 0 0 1-3.2 4.2"/><path d="M6.6 6.6A17.5 17.5 0 0 0 2 12s3.6 7 10 7c1.5 0 2.9-.3 4.1-.9"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Создать аккаунт</button>
+        <div class="auth-links"><button type="button" class="auth-link back-link" data-auth-tab="login">← Ко входу</button></div>
+      </form>
+
+      <!-- Восстановление пароля -->
+      <form id="resetForm" class="auth-form hidden">
+        <div id="resetStep1">
+          <label class="field">
+            <span>Email</span>
+            <input type="email" id="resetEmail" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">Получить код</button>
+          <p class="hint">Демо-режим: код восстановления появится на экране вместо письма.</p>
+          <div class="auth-links"><button type="button" class="auth-link back-link" data-auth-tab="login">← Ко входу</button></div>
+        </div>
+        <div id="resetStep2" class="hidden">
+          <div class="code-box">Код: <b id="resetCodeShown">————</b></div>
+          <label class="field">
+            <span>Код из письма</span>
+            <input type="text" id="resetCode" placeholder="000000" required>
+          </label>
+          <label class="field">
+            <span>Новый пароль</span>
+            <div class="password-wrap">
+              <input type="password" id="resetNewPassword" autocomplete="new-password" placeholder="••••••••" required>
+              <button type="button" class="pwd-toggle" data-target="resetNewPassword" aria-label="Показать пароль">
+                <svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M12 5c6.4 0 10 7 10 7a17.9 17.9 0 0 1-3.2 4.2"/><path d="M6.6 6.6A17.5 17.5 0 0 0 2 12s3.6 7 10 7c1.5 0 2.9-.3 4.1-.9"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">Сменить пароль</button>
+          <div class="auth-links"><button type="button" class="auth-link back-link" data-auth-tab="login">← Ко входу</button></div>
+        </div>
+      </form>
+
+      <p id="authMessage" class="auth-message hidden"></p>
+    </div>
+  </div>
+
+  <!-- ================= ПРИЛОЖЕНИЕ ================= -->
+  <div id="appView" class="app hidden">
+
+    <header class="topbar">
+      <div class="topbar-brand">
+        <img src="info/logo.jpeg" alt="Voda" class="topbar-logo">
+        <span>Voda</span>
+      </div>
+      <nav class="topbar-nav">
+        <button class="nav-btn active" data-view="main">Главная</button>
+        <button class="nav-btn" data-view="stats">Статистика</button>
+        <button class="nav-btn" data-view="history">История</button>
+        <button class="nav-btn" data-view="settings">Настройки</button>
+        <button class="nav-btn" data-view="profile">Профиль</button>
+      </nav>
+    </header>
+
+    <main class="content">
+
+      <!-- ---------- ГЛАВНЫЙ ЭКРАН ---------- -->
+      <section id="view-main" class="view">
+        <div class="card widget-card">
+          <div class="widget-box">
+            <div class="widget-info">
+              <div class="widget-amount" id="widgetAmountRow"><span id="widgetAmount">0</span> мл</div>
+              <div class="goal-block hidden" id="goalBlock">
+                <div class="goal-ring">
+                  <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="ring-track" cx="60" cy="60" r="54"></circle>
+                    <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="54"></circle>
+                  </svg>
+                  <div class="ring-center">
+                    <div class="ring-amount"><span id="goalAmount">0</span> мл</div>
+                    <div class="ring-sub" id="goalRingSub">из 2 000 мл</div>
+                  </div>
+                </div>
+                <div class="goal-caption" id="goalCaption">осталось 2 000 до 2 000</div>
+              </div>
+              <div class="widget-caption" id="widgetDate"></div>
+            </div>
+            <button class="btn btn-widget" id="widgetBtn">+ <span id="widgetBtnAmount">200</span> мл</button>
+          </div>
+          <p class="hint">Объём кнопки виджета настраивается в разделе «Настройки».</p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Быстрое добавление</h2>
+          <div class="quick-grid" id="quickGrid"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Ручной ввод</h2>
+          <form id="manualForm" class="manual-row">
+            <div class="input-with-unit">
+              <input type="number" id="manualAmount" min="1" max="100000" step="1"
+                     placeholder="Объём" inputmode="numeric" required>
+              <span class="unit">мл</span>
+            </div>
+            <button type="submit" class="btn btn-primary">Добавить</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ---------- СТАТИСТИКА ---------- -->
+      <section id="view-stats" class="view hidden">
+        <div class="segmented" id="statsPeriod">
+          <button class="seg active" data-period="today">Сегодня</button>
+          <button class="seg" data-period="week">Неделя</button>
+          <button class="seg" data-period="month">Месяц</button>
+        </div>
+
+        <div class="stat-tiles">
+          <div class="tile">
+            <div class="tile-value" id="statSum">0</div>
+            <div class="tile-label">Сумма, мл</div>
+          </div>
+          <div class="tile">
+            <div class="tile-value" id="statAvg">0</div>
+            <div class="tile-label">Среднее в день, мл</div>
+          </div>
+          <div class="tile">
+            <div class="tile-value" id="statCount">0</div>
+            <div class="tile-label">Записей</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">График по дням</h2>
+          <div class="chart" id="chart"></div>
+          <p class="goal-stat hidden" id="goalStat"></p>
+        </div>
+      </section>
+
+      <!-- ---------- ИСТОРИЯ ---------- -->
+      <section id="view-history" class="view hidden">
+        <div class="card">
+          <div class="history-head">
+            <h2 class="card-title">Все записи</h2>
+            <span class="badge" id="historyCount">0</span>
+          </div>
+          <ul class="history-list" id="historyList"></ul>
+          <p class="empty hidden" id="historyEmpty">Записей пока нет — добавьте воду на главном экране.</p>
+        </div>
+      </section>
+
+      <!-- ---------- НАСТРОЙКИ ---------- -->
+      <section id="view-settings" class="view hidden">
+        <div class="card">
+          <h2 class="card-title"><svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Напоминания</h2>
+          <div class="notice">
+            <svg class="notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span>Напоминания приходят только на Android-устройства. Здесь вы можете настроить их заранее — изменения синхронизируются.</span>
+          </div>
+
+          <div class="reminder-grid">
+            <div class="field field-switch-row">
+              <span id="reminderMasterLabel">Мастер-переключатель</span>
+              <button type="button" id="reminderMasterSwitch" class="switch" role="switch" aria-checked="false" aria-labelledby="reminderMasterLabel"></button>
+            </div>
+            <label class="field">
+              <span>Частота (каждые)</span>
+              <select id="reminderInterval">
+                <option value="30">30 минут</option>
+                <option value="60">1 час</option>
+                <option value="90">1,5 часа</option>
+                <option value="120" selected>2 часа</option>
+              </select>
+            </label>
+            <label class="field" style="grid-column: 1 / -1;">
+              <span>Текст уведомления (до 100 символов)</span>
+              <input type="text" id="reminderMessage" maxlength="100" placeholder="Пора выпить воды">
+            </label>
+          </div>
+
+          <div class="reminder-grid">
+            <label class="field">
+              <span>Время начала</span>
+              <input type="time" id="reminderStart" value="09:00">
+            </label>
+            <label class="field">
+              <span>Время окончания</span>
+              <input type="time" id="reminderEnd" value="21:00">
+            </label>
+            <label class="field">
+              <span>Пропускать, если пил недавно</span>
+              <input type="checkbox" id="reminderSkipRecent">
+            </label>
+            <label class="field">
+              <span>Пропуск задержка, мин (N, 0–180)</span>
+              <input type="number" id="reminderSkipWindow" min="0" max="180" step="10" value="30">
+            </label>
+          </div>
+
+          <h2 class="card-title">Отключения</h2>
+          <div class="reminder-grid">
+            <label class="field">
+              <span>Отключить на сегодня</span>
+              <input type="checkbox" id="reminderDisabledToday">
+            </label>
+            <label class="field">
+              <span>Отключить навсегда</span>
+              <input type="checkbox" id="reminderDisabledForever">
+            </label>
+          </div>
+          <div class="field">
+            <span>Дни недели</span>
+            <div class="weekday-row" id="weekdayRow"></div>
+          </div>
+
+          <div class="reminder-preview">
+            <div class="reminder-preview-text" id="reminderPreview"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title"><svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg>Цель</h2>
+          <div class="field field-switch-row">
+            <span id="goalMasterLabel">Дневная цель</span>
+            <button type="button" id="goalMasterSwitch" class="switch" role="switch" aria-checked="false" aria-labelledby="goalMasterLabel"></button>
+          </div>
+          <label class="field goal-value-field">
+            <span>Значение цели, мл (500–5000, шаг 100)</span>
+            <div class="input-with-unit">
+              <input type="number" id="goalValueInput" min="500" max="5000" step="100" value="2000" disabled>
+              <span class="unit">мл</span>
+            </div>
+          </label>
+          <p class="hint">По умолчанию цель выключена — приложение работает «без давления». При выключении кольцо, подпись и линия на графике скрываются, значение сохраняется.</p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Объём быстрого добавления для виджета</h2>
+          <form id="widgetSettingForm" class="manual-row">
+            <div class="input-with-unit">
+              <input type="number" id="widgetSettingInput" min="1" max="100000" step="1" placeholder="Например, 250" required>
+              <span class="unit">мл</span>
+            </div>
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Набор быстрых кнопок</h2>
+          <div class="quick-grid editable" id="quickSettingsGrid"></div>
+          <form id="addQuickForm" class="manual-row">
+            <input type="number" id="newQuickAmount" min="1" max="100000" step="1" placeholder="Новый объём, мл" required>
+            <button type="submit" class="btn btn-secondary">Добавить объём</button>
+          </form>
+          <p class="hint">Нажмите на кнопку, чтобы удалить её. Допускается от 1 до 8 кнопок.</p>
+        </div>
+      </section>
+
+      <!-- ---------- ПРОФИЛЬ ---------- -->
+      <section id="view-profile" class="view hidden">
+        <div class="card">
+          <h2 class="card-title">Профиль</h2>
+          <div class="profile-row">
+            <span>Email</span>
+            <span class="profile-value"><b id="profileEmail">—</b>
+              <button class="profile-edit" id="changeEmailBtn">Изменить</button>
+            </span>
+          </div>
+          <div class="profile-row">
+            <span>Пароль</span>
+            <button class="profile-edit" id="changePasswordBtn">Сменить пароль</button>
+          </div>
+          <div class="profile-row"><span>Записей всего</span><b id="profileEntries">0</b></div>
+          <div class="profile-row"><span>Выпито всего</span><b id="profileTotal">0 мл</b></div>
+          <button class="btn btn-secondary btn-block" id="logoutBtn">Выйти из аккаунта</button>
+          <button class="btn btn-danger btn-block" id="deleteAccountBtn">Удалить аккаунт</button>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="bn-btn active" data-view="main">🏠<span>Главная</span></button>
+      <button class="bn-btn" data-view="stats">📊<span>Статистика</span></button>
+      <button class="bn-btn" data-view="history">📜<span>История</span></button>
+      <button class="bn-btn" data-view="settings">⚙️<span>Настройки</span></button>
+      <button class="bn-btn" data-view="profile">👤<span>Профиль</span></button>
+    </nav>
+  </div>
+
+  <!-- ================= МОДАЛЬНОЕ ОКНО ================= -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <h3 id="modalTitle">Заголовок</h3>
+      <div id="modalBody"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="modalCancel">Отмена</button>
+        <button class="btn btn-primary" id="modalOk">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="celebration" class="celebration hidden" aria-live="polite">
+    <div class="celebration-box">
+      <div class="sparks" id="celebrationSparks"></div>
+      <div class="celebration-text">Цель дня достигнута</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/store.js?v=2.0"></script>
+  <script src="js/app.js?v=2.0"></script>
+</body>
+</html>

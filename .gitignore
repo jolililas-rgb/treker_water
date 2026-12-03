@@ -1,0 +1,12 @@
+# Системные файлы Windows/macOS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Python (локальный сервер разработки)
+__pycache__/
+*.pyc
+
+# Локальные настройки и логи
+.env
+*.log
